@@ -1,5 +1,7 @@
 #include "score/score_model.hpp"
 
+#include <stdexcept>
+
 namespace football {
 
 GameResult ScoreModel::play(const Game &game,
