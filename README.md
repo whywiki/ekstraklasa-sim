@@ -22,6 +22,17 @@ away lambda = 0.675 × 10^(-difference / 800)
 
 It then samples each team's goals from a Poisson distribution using that team's lambda. Lambda is an average, not a fixed score: for example, a lambda of 0.675 means an average of 0.675 goals per half over many simulations, while an individual half can have more or fewer goals. A strength advantage raises one team's expected goals and lowers the other's, but the random scores still allow draws and upsets.
 
+### Parameter ranges
+
+| Parameter | Suggested range | Notes |
+| --- | --- | --- |
+| `elo` | 1,300–1,700 | A useful starting range for a league with an average near 1,500. Only differences between teams affect the score calculation, so the absolute ratings can use another scale if applied consistently. |
+| `homeBonus` | 50–100 | A positive home advantage. It is included in the home team's strength in both halves. |
+| `form` | -100 to +100 | A modest short-term adjustment; use 0 when no form data is available. |
+| `secondHalfStrength` | -50 to +50 | A modest adjustment specific to the second half; use 0 when there is no evidence for a difference. |
+
+With the current formula, an 800-point strength difference multiplies the stronger side's expected goals by 10 and divides the weaker side's by 10, so very large gaps produce extreme score expectations. Tune these values against real results if suitable data becomes available.
+
 ## Build
 
 ```bash
