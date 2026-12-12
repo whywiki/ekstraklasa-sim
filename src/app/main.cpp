@@ -5,6 +5,7 @@
 #include "league/schedule.hpp"
 #include "score/score_model.hpp"
 #include "simulation/many_seasons.hpp"
+#include "stats/print_results.hpp"
 
 int main(int argc, char *argv[]) {
   const std::filesystem::path path = argc > 1 ? argv[1] : "data/teams.csv";
@@ -21,7 +22,8 @@ int main(int argc, char *argv[]) {
   const auto stats =
       football::playManySeasons(*teams, schedule, model, 100'000, 42);
 
-  // TODO(wiki): print the results
-  std::cout << "Simulated " << stats.seasons() << " seasons\n";
+  std::cout << "Simulated " << stats.seasons() << " seasons\n\n";
+  football::printResults(stats, *teams, std::cout);
+
   return 0;
 }

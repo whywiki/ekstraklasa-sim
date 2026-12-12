@@ -15,6 +15,7 @@ add_library(simulator_lib
     src/stats/position_stats.cpp
     src/simulation/season.cpp
     src/simulation/many_seasons.cpp
+    src/stats/print_results.cpp
 )
 target_include_directories(simulator_lib PUBLIC src)
 

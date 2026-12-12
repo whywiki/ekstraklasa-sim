@@ -14,6 +14,7 @@ add_executable(simulator_tests
     score_model_test.cpp
     position_stats_test.cpp
     simulation_test.cpp
+    print_results_test.cpp
 )
 target_link_libraries(simulator_tests PRIVATE simulator_lib GTest::gtest_main)
 
