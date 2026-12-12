@@ -1,5 +1,6 @@
 #include "stats/position_stats.hpp"
 
+#include <algorithm>
 #include <stdexcept>
 
 namespace football {
@@ -36,6 +37,18 @@ double PositionStats::probability(TeamId team, std::size_t position) const {
   }
   return static_cast<double>(counts_.at(index(team, position))) /
          static_cast<double>(seasons_);
+}
+
+double PositionStats::relegationChance(TeamId team,
+                                       std::size_t relegatedTeams) const {
+  const auto lastPlaces{std::min(relegatedTeams, teamCount_)};
+
+  double chance{0.0};
+  for (auto position = teamCount_ - lastPlaces; position < teamCount_;
+       ++position) {
+    chance += probability(team, position);
+  }
+  return chance;
 }
 
 } // namespace football

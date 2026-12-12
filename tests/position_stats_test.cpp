@@ -84,3 +84,14 @@ TEST(PositionStats, MergeRejectsDifferentTeamCount) {
   const PositionStats second(4);
   EXPECT_THROW(first.merge(second), std::invalid_argument);
 }
+
+TEST(PositionStats, RelegationChanceUsesLastPlaces) {
+  PositionStats stats(5);
+  stats.add(finalTable({0, 1, 2, 3, 4}));
+  stats.add(finalTable({0, 1, 4, 3, 2}));
+
+  EXPECT_DOUBLE_EQ(stats.relegationChance(0), 0.0);    // always first
+  EXPECT_DOUBLE_EQ(stats.relegationChance(1), 0.0);    // always second
+  EXPECT_DOUBLE_EQ(stats.relegationChance(4), 1.0);    // always in last 3
+  EXPECT_DOUBLE_EQ(stats.relegationChance(4, 1), 0.5); // last once
+}

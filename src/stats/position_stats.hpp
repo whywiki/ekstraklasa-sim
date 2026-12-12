@@ -20,9 +20,12 @@ public:
   // adds counts from another object (used to join results from threads)
   void merge(const PositionStats &other);
 
-  // TODO(wiki): add relegationChance(team): chance to finish in the last 3
   // chance (0 to 1) that a team finishes in a position. Position starts at 0
   [[nodiscard]] double probability(TeamId team, std::size_t position) const;
+
+  // chance (0 to 1) that a team finishes in one of the last places
+  [[nodiscard]] double relegationChance(TeamId team,
+                                        std::size_t relegatedTeams = 3) const;
 
   [[nodiscard]] std::size_t teamCount() const { return teamCount_; }
   [[nodiscard]] std::size_t seasons() const { return seasons_; }
