@@ -1,6 +1,9 @@
 #include "simulation/many_seasons.hpp"
 
+#include <algorithm>
 #include <random>
+#include <thread>
+#include <vector>
 
 #include "simulation/season.hpp"
 
@@ -19,15 +22,32 @@ RandomGenerator generatorForSeason(std::uint64_t seed, std::size_t season) {
 
 PositionStats playManySeasons(std::span<const Team> teams,
                               const Schedule &schedule, const ScoreModel &model,
-                              std::size_t seasons, std::uint64_t seed) {
-  // TODO(wiki): later split the seasons across several threads
-  PositionStats stats(teams.size());
+                              std::size_t seasons, std::uint64_t seed,
+                              std::size_t threadCount) {
+  // at least 1 thread, and no more threads than seasons
+  threadCount = std::clamp<std::size_t>(threadCount, 1,
+                                        std::max<std::size_t>(seasons, 1));
 
-  for (std::size_t season = 0; season < seasons; ++season) {
-    auto random = generatorForSeason(seed, season);
-    stats.add(playSeason(teams, schedule, model, random));
+  // each thread counts its own seasons, so threads never share data
+  std::vector<PositionStats> results(threadCount, PositionStats(teams.size()));
+  {
+    std::vector<std::jthread> threads;
+    for (std::size_t thread = 0; thread < threadCount; ++thread) {
+      threads.emplace_back([&, thread] {
+        // thread 0 plays seasons 0, 4, 8, ...; thread 1 plays 1, 5, 9, ...
+        for (auto season = thread; season < seasons; season += threadCount) {
+          auto random = generatorForSeason(seed, season);
+          results[thread].add(playSeason(teams, schedule, model, random));
+        }
+      });
+    }
+  } // jthreads wait for each other to finish here
+
+  PositionStats total(teams.size());
+  for (const auto &result : results) {
+    total.merge(result);
   }
-  return stats;
+  return total;
 }
 
 } // namespace football
