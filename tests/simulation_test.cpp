@@ -5,6 +5,7 @@
 #include <string>
 #include <vector>
 
+#include "simulation/many_seasons.hpp"
 #include "simulation/season.hpp"
 
 namespace {
@@ -60,4 +61,45 @@ TEST(PlaySeason, PlaysEveryGame) {
   EXPECT_THROW(
       (void)football::playSeason(teams, schedule, ScoreModel{}, random),
       std::runtime_error);
+}
+
+TEST(PlayManySeasons, CountsEverySeason) {
+  const auto teams = makeTeams(4);
+
+  const auto stats = football::playManySeasons(teams, makeTestSchedule(4),
+                                               ScoreModel{}, 50, 1);
+
+  EXPECT_EQ(stats.seasons(), 50u);
+}
+
+TEST(PlayManySeasons, SameSeedGivesSameResult) {
+  const auto teams = makeTeams(4);
+  const auto schedule = makeTestSchedule(4);
+
+  const auto first =
+      football::playManySeasons(teams, schedule, ScoreModel{}, 50, 7);
+  const auto second =
+      football::playManySeasons(teams, schedule, ScoreModel{}, 50, 7);
+
+  for (TeamId team = 0; team < 4; ++team) {
+    for (std::size_t position = 0; position < 4; ++position) {
+      EXPECT_EQ(first.probability(team, position),
+                second.probability(team, position));
+    }
+  }
+}
+
+TEST(PlayManySeasons, EachTeamAddsUpToOne) {
+  const auto teams = makeTeams(4);
+
+  const auto stats = football::playManySeasons(teams, makeTestSchedule(4),
+                                               ScoreModel{}, 50, 3);
+
+  for (TeamId team = 0; team < 4; ++team) {
+    double total{0.0};
+    for (std::size_t position = 0; position < 4; ++position) {
+      total += stats.probability(team, position);
+    }
+    EXPECT_DOUBLE_EQ(total, 1.0);
+  }
 }
