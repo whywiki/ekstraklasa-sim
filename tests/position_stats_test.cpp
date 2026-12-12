@@ -95,3 +95,13 @@ TEST(PositionStats, RelegationChanceUsesLastPlaces) {
   EXPECT_DOUBLE_EQ(stats.relegationChance(4), 1.0);    // always in last 3
   EXPECT_DOUBLE_EQ(stats.relegationChance(4, 1), 0.5); // last once
 }
+
+TEST(PositionStats, AveragePosition) {
+  PositionStats stats(3);
+  stats.add(finalTable({0, 1, 2}));
+  stats.add(finalTable({1, 0, 2}));
+
+  EXPECT_DOUBLE_EQ(stats.averagePosition(0), 1.5); // 1st and 2nd
+  EXPECT_DOUBLE_EQ(stats.averagePosition(1), 1.5); // 2nd and 1st
+  EXPECT_DOUBLE_EQ(stats.averagePosition(2), 3.0); // always 3rd
+}

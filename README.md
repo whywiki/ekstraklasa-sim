@@ -49,11 +49,12 @@ cmake --build build
 Options:
 
 ```bash
-./build/simulator [teams.csv] [--seasons N] [--seed N] [--threads N]
+./build/simulator [teams.csv] [--seasons N] [--seed N] [--threads N] [--csv FILE]
 ./build/simulator --help
 ```
 
 By default it reads `data/teams.csv`, plays 100000 seasons with seed 58 and uses all CPU cores.
+`--csv results.csv` also saves the results to a csv file.
 
 ## Test
 

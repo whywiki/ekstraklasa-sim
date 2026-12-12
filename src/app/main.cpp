@@ -1,3 +1,4 @@
+#include <fstream>
 #include <iostream>
 #include <string_view>
 #include <thread>
@@ -40,6 +41,17 @@ int main(int argc, char *argv[]) {
 
   std::cout << "Simulated " << stats.seasons() << " seasons\n\n";
   football::printResults(stats, *teams, std::cout);
+
+  if (options->csvFile) {
+    std::ofstream file(*options->csvFile);
+    if (!file) {
+      std::cerr << "Error: can't write to " << options->csvFile->string()
+                << '\n';
+      return 1;
+    }
+    football::writeResultsCsv(stats, *teams, file);
+    std::cout << "\nSaved results to " << options->csvFile->string() << '\n';
+  }
 
   return 0;
 }

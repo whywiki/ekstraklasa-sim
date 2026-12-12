@@ -65,6 +65,8 @@ parseOptions(std::span<const std::string_view> args) {
           return std::unexpected(threads.error());
         }
         options.threads = *threads;
+      } else if (arg == "--csv") {
+        options.csvFile = value;
       } else {
         return std::unexpected(std::format("unknown option {}", arg));
       }
@@ -89,6 +91,7 @@ std::string usage() {
          "  --seasons N   how many seasons to play (default 100000)\n"
          "  --seed N      starting number for random results (default 58)\n"
          "  --threads N   how many threads to use (default 0 = all cores)\n"
+         "  --csv FILE    also save the results to a CSV file\n"
          "  --help        show this text\n";
 }
 
