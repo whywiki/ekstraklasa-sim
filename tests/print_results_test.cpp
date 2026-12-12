@@ -1,0 +1,51 @@
+#include <gtest/gtest.h>
+
+#include <sstream>
+#include <string>
+#include <vector>
+
+#include "stats/print_results.hpp"
+
+namespace {
+
+using football::PositionStats;
+using football::TableRow;
+using football::Team;
+
+const std::vector<Team> teams{Team{.id = 0, .name = "Lions"},
+                              Team{.id = 1, .name = "Tigers"}};
+
+// teams 0 and 1, finishing in the given order
+std::vector<TableRow> finalTable(football::TeamId first,
+                                 football::TeamId second) {
+  return {TableRow{.team = first}, TableRow{.team = second}};
+}
+
+// prints the stats and returns what was printed
+std::string print(const PositionStats &stats) {
+  std::ostringstream out;
+  football::printResults(stats, teams, out, 1);
+  return out.str();
+}
+
+} // namespace
+
+TEST(PrintResults, PrintsHeader) {
+  const PositionStats stats(2);
+  const auto text = print(stats);
+
+  const auto firstLine = text.substr(0, text.find('\n'));
+  EXPECT_EQ(firstLine, "Team        1      2  Relegated");
+}
+
+TEST(PrintResults, PrintsOneRowPerTeam) {
+  PositionStats stats(2);
+  stats.add(finalTable(0, 1));
+  stats.add(finalTable(0, 1));
+  stats.add(finalTable(0, 1));
+  stats.add(finalTable(1, 0));
+
+  EXPECT_EQ(print(stats), "Team        1      2  Relegated\n"
+                          "Lions   75.0%  25.0%      25.0%\n"
+                          "Tigers  25.0%  75.0%      75.0%\n");
+}
