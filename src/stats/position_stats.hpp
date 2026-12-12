@@ -27,6 +27,9 @@ public:
   [[nodiscard]] double relegationChance(TeamId team,
                                         std::size_t relegatedTeams = 3) const;
 
+  // average final position of a team, starting at 1 (1.0 = always first)
+  [[nodiscard]] double averagePosition(TeamId team) const;
+
   [[nodiscard]] std::size_t teamCount() const { return teamCount_; }
   [[nodiscard]] std::size_t seasons() const { return seasons_; }
 

@@ -51,4 +51,12 @@ double PositionStats::relegationChance(TeamId team,
   return chance;
 }
 
+double PositionStats::averagePosition(TeamId team) const {
+  double average{0.0};
+  for (std::size_t position = 0; position < teamCount_; ++position) {
+    average += static_cast<double>(position + 1) * probability(team, position);
+  }
+  return average;
+}
+
 } // namespace football
