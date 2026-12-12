@@ -1,5 +1,19 @@
-name,elo,home_bonus,secondHalfStrength
-Team A,1600,0,0
-Team B,1500,0,0
-Team C,1450,0,0
-Team D,1400,0,0
+name,elo,home_bonus,form,second_half_strength
+Lech Poznan,1672,60,0,0
+Legia Warszawa,1612,60,0,0
+Gornik Zabrze,1601,60,0,0
+Jagiellonia Bialystok,1597,60,0,0
+Rakow Czestochowa,1593,60,0,0
+Pogon Szczecin,1576,60,0,0
+GKS Katowice,1559,60,0,0
+Piast Gliwice,1549,60,0,0
+Wisla Krakow,1539,60,0,0
+Zaglebie Lubin,1538,60,0,0
+Cracovia,1516,60,0,0
+Motor Lublin,1511,60,0,0
+Widzew Lodz,1500,60,0,0
+Korona Kielce,1499,60,0,0
+Wisla Plock,1488,60,0,0
+Radomiak Radom,1475,60,0,0
+Slask Wroclaw,1461,60,0,0
+Wieczysta Krakow,1435,60,0,0
