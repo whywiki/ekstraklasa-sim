@@ -12,6 +12,7 @@ FetchContent_MakeAvailable(googletest)
 add_executable(simulator_tests
     table_test.cpp
     score_model_test.cpp
+    position_stats_test.cpp
 )
 target_link_libraries(simulator_tests PRIVATE simulator_lib GTest::gtest_main)
 

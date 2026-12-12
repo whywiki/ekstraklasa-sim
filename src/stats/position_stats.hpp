@@ -14,20 +14,28 @@ class PositionStats {
 public:
   explicit PositionStats(std::size_t teamCount);
 
-  // adds one final table
+  // adds one final table (best team first)
   void add(std::span<const TableRow> finalTable);
 
   // adds counts from another object (used to join results from threads)
   void merge(const PositionStats &other);
 
-  // TODO(wiki): add relegationChance(team): chance to finish in the last 3
-  // Chance (0 to 1) that a team finishes in a position. Position starts at 0
+  // chance (0 to 1) that a team finishes in a position. Position starts at 0
   [[nodiscard]] double probability(TeamId team, std::size_t position) const;
+
+  // chance (0 to 1) that a team finishes in one of the last places
+  [[nodiscard]] double relegationChance(TeamId team,
+                                        std::size_t relegatedTeams = 3) const;
 
   [[nodiscard]] std::size_t teamCount() const { return teamCount_; }
   [[nodiscard]] std::size_t seasons() const { return seasons_; }
 
 private:
+  // where a team and position are stored in counts_
+  [[nodiscard]] std::size_t index(TeamId team, std::size_t position) const {
+    return team * teamCount_ + position;
+  }
+
   std::size_t teamCount_ = 0;
   std::size_t seasons_ = 0;
   std::vector<std::size_t> counts_; // teamCount x teamCount, row = team
