@@ -103,3 +103,38 @@ TEST(PlayManySeasons, EachTeamAddsUpToOne) {
     EXPECT_DOUBLE_EQ(total, 1.0);
   }
 }
+
+TEST(PlayManySeasons, SameResultOnAnyNumberOfThreads) {
+  const auto teams = makeTeams(4);
+  const auto schedule = makeTestSchedule(4);
+
+  const auto oneThread =
+      football::playManySeasons(teams, schedule, ScoreModel{}, 50, 7, 1);
+  const auto fourThreads =
+      football::playManySeasons(teams, schedule, ScoreModel{}, 50, 7, 4);
+
+  for (TeamId team = 0; team < 4; ++team) {
+    for (std::size_t position = 0; position < 4; ++position) {
+      EXPECT_EQ(oneThread.probability(team, position),
+                fourThreads.probability(team, position));
+    }
+  }
+}
+
+TEST(PlayManySeasons, CountsEverySeasonOnManyThreads) {
+  const auto teams = makeTeams(4);
+  const auto schedule = makeTestSchedule(4);
+
+  // 50 seasons don't split evenly between 4 threads
+  EXPECT_EQ(football::playManySeasons(teams, schedule, ScoreModel{}, 50, 1, 4)
+                .seasons(),
+            50u);
+  // more threads than seasons
+  EXPECT_EQ(football::playManySeasons(teams, schedule, ScoreModel{}, 3, 1, 8)
+                .seasons(),
+            3u);
+  // 0 threads means 1 thread
+  EXPECT_EQ(football::playManySeasons(teams, schedule, ScoreModel{}, 5, 1, 0)
+                .seasons(),
+            5u);
+}

@@ -12,11 +12,11 @@
 namespace football {
 
 // plays many seasons and counts where each team finished.
-// The same seed always gives the same result
-[[nodiscard]] PositionStats playManySeasons(std::span<const Team> teams,
-                                            const Schedule &schedule,
-                                            const ScoreModel &model,
-                                            std::size_t seasons,
-                                            std::uint64_t seed);
+// The seasons are split between threads. The same seed always gives
+// the same result, no matter how many threads are used
+[[nodiscard]] PositionStats
+playManySeasons(std::span<const Team> teams, const Schedule &schedule,
+                const ScoreModel &model, std::size_t seasons,
+                std::uint64_t seed, std::size_t threadCount = 1);
 
 } // namespace football

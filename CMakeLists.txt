@@ -19,6 +19,9 @@ add_library(simulator_lib
 )
 target_include_directories(simulator_lib PUBLIC src)
 
+find_package(Threads REQUIRED)
+target_link_libraries(simulator_lib PUBLIC Threads::Threads)
+
 if(MSVC)
     target_compile_options(simulator_lib PRIVATE /W4)
 else()
