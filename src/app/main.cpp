@@ -1,3 +1,6 @@
+#include <algorithm>
+#include <chrono>
+#include <format>
 #include <fstream>
 #include <iostream>
 #include <string_view>
@@ -36,10 +39,21 @@ int main(int argc, char *argv[]) {
   const auto threads = options->threads == 0
                            ? std::thread::hardware_concurrency()
                            : options->threads;
-  const auto stats = football::playManySeasons(
-      *teams, schedule, model, options->seasons, options->seed, threads);
 
-  std::cout << "Simulated " << stats.seasons() << " seasons\n\n";
+  // same number playManySeasons uses: at least 1, at most one per season
+  const auto threadsUsed =
+      std::clamp<std::size_t>(threads, 1, options->seasons);
+
+  const auto start = std::chrono::steady_clock::now();
+  const auto stats = football::playManySeasons(
+      *teams, schedule, model, options->seasons, options->seed, threadsUsed);
+  const std::chrono::duration<double> elapsed =
+      std::chrono::steady_clock::now() - start;
+
+  std::cout << std::format("Simulated {} seasons in {:.2f} s on {} {}\n\n",
+                           stats.seasons(), elapsed.count(), threadsUsed,
+                           threadsUsed == 1 ? "thread" : "threads");
+
   football::printResults(stats, *teams, std::cout);
 
   if (options->csvFile) {
