@@ -18,8 +18,16 @@ void PositionStats::add(std::span<const TableRow> finalTable) {
   ++seasons_;
 }
 
-void PositionStats::merge([[maybe_unused]] const PositionStats &other) {
-  // TODO(wiki): add the other counts to ours
+void PositionStats::merge(const PositionStats &other) {
+  if (other.teamCount_ != teamCount_) {
+    throw std::invalid_argument(
+        "Can't merge stats with a different team count");
+  }
+
+  for (std::size_t i = 0; i < counts_.size(); ++i) {
+    counts_[i] += other.counts_[i];
+  }
+  seasons_ += other.seasons_;
 }
 
 double PositionStats::probability(TeamId team, std::size_t position) const {

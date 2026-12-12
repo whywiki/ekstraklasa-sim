@@ -62,3 +62,25 @@ TEST(PositionStats, AddRejectsWrongTableSize) {
   PositionStats stats(4);
   EXPECT_THROW(stats.add(finalTable({0, 1, 2})), std::invalid_argument);
 }
+
+TEST(PositionStats, MergeAddsCounts) {
+  PositionStats first(3);
+  first.add(finalTable({0, 1, 2}));
+
+  PositionStats second(3);
+  second.add(finalTable({1, 0, 2}));
+  second.add(finalTable({1, 0, 2}));
+  second.add(finalTable({1, 0, 2}));
+
+  first.merge(second);
+
+  EXPECT_EQ(first.seasons(), 4u);
+  EXPECT_DOUBLE_EQ(first.probability(0, 0), 0.25);
+  EXPECT_DOUBLE_EQ(first.probability(1, 0), 0.75);
+}
+
+TEST(PositionStats, MergeRejectsDifferentTeamCount) {
+  PositionStats first(3);
+  const PositionStats second(4);
+  EXPECT_THROW(first.merge(second), std::invalid_argument);
+}
