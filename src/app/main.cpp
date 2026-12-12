@@ -1,5 +1,6 @@
 #include <filesystem>
 #include <iostream>
+#include <thread>
 
 #include "input/team_loader.hpp"
 #include "league/schedule.hpp"
@@ -19,8 +20,9 @@ int main(int argc, char *argv[]) {
   const auto schedule = football::makeSchedule(teams->size());
   const football::ScoreModel model;
 
+  const auto threads = std::thread::hardware_concurrency(); // 0 if unknown
   const auto stats =
-      football::playManySeasons(*teams, schedule, model, 100'000, 42);
+      football::playManySeasons(*teams, schedule, model, 100'000, 42, threads);
 
   std::cout << "Simulated " << stats.seasons() << " seasons\n\n";
   football::printResults(stats, *teams, std::cout);
