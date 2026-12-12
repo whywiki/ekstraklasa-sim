@@ -3,11 +3,13 @@
 namespace football {
 
 std::vector<TableRow> playSeason(std::span<const Team> teams,
-                                 [[maybe_unused]] const Schedule &schedule,
-                                 [[maybe_unused]] const ScoreModel &model,
-                                 [[maybe_unused]] RandomGenerator &random) {
-  // TODO(wiki): play every game and fill the table
+                                 const Schedule &schedule,
+                                 const ScoreModel &model,
+                                 RandomGenerator &random) {
   LeagueTable table(teams.size());
+  for (const auto &game : schedule) {
+    table.add(model.play(game, teams, random));
+  }
   return table.sorted();
 }
 

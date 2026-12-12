@@ -1,15 +1,20 @@
 #include "simulation/many_seasons.hpp"
 
+#include "simulation/season.hpp"
+
 namespace football {
 
 PositionStats playManySeasons(std::span<const Team> teams,
-                              [[maybe_unused]] const Schedule &schedule,
-                              [[maybe_unused]] const ScoreModel &model,
-                              [[maybe_unused]] std::size_t seasons,
-                              [[maybe_unused]] std::uint64_t seed) {
-  // TODO(wiki): call playSeason many times and add each result
-  // TODO(wiki): later, split the seasons across several threads
-  return PositionStats(teams.size());
+                              const Schedule &schedule, const ScoreModel &model,
+                              std::size_t seasons, std::uint64_t seed) {
+  // TODO(wiki): later split the seasons across several threads
+  RandomGenerator random(seed);
+  PositionStats stats(teams.size());
+
+  for (std::size_t season = 0; season < seasons; ++season) {
+    stats.add(playSeason(teams, schedule, model, random));
+  }
+  return stats;
 }
 
 } // namespace football
