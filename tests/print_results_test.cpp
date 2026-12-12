@@ -58,3 +58,18 @@ TEST(PrintResults, BestTeamComesFirst) {
                           "Tigers 100.0%   0.0%       0.0%  1.00\n"
                           "Lions    0.0% 100.0%     100.0%  2.00\n");
 }
+
+TEST(WriteResultsCsv, WritesSortedRows) {
+  PositionStats stats(2);
+  stats.add(finalTable(1, 0));
+  stats.add(finalTable(1, 0));
+  stats.add(finalTable(1, 0));
+  stats.add(finalTable(0, 1));
+
+  std::ostringstream out;
+  football::writeResultsCsv(stats, teams, out, 1);
+
+  EXPECT_EQ(out.str(), "team,1,2,relegated,average\n"
+                       "Tigers,0.7500,0.2500,0.2500,1.25\n"
+                       "Lions,0.2500,0.7500,0.7500,1.75\n");
+}

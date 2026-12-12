@@ -52,4 +52,24 @@ void printResults(const PositionStats &stats, std::span<const Team> teams,
   }
 }
 
+void writeResultsCsv(const PositionStats &stats, std::span<const Team> teams,
+                     std::ostream &out, std::size_t relegatedTeams) {
+  // header: team,1,2,3,...,relegated,average
+  out << "team";
+  for (std::size_t position = 1; position <= stats.teamCount(); ++position) {
+    out << ',' << position;
+  }
+  out << ",relegated,average\n";
+
+  for (const auto &team : sortedTeams(stats, teams)) {
+    out << team.name;
+    for (std::size_t position = 0; position < stats.teamCount(); ++position) {
+      out << std::format(",{:.4f}", stats.probability(team.id, position));
+    }
+    out << std::format(",{:.4f},{:.2f}\n",
+                       stats.relegationChance(team.id, relegatedTeams),
+                       stats.averagePosition(team.id));
+  }
+}
+
 } // namespace football

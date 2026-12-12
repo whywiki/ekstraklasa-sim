@@ -15,4 +15,8 @@ namespace football {
 void printResults(const PositionStats &stats, std::span<const Team> teams,
                   std::ostream &out, std::size_t relegatedTeams = 3);
 
+// writes the same results as CSV, with chances from 0 to 1.
+void writeResultsCsv(const PositionStats &stats, std::span<const Team> teams,
+                     std::ostream &out, std::size_t relegatedTeams = 3);
+
 } // namespace football
