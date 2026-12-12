@@ -10,7 +10,8 @@
 namespace football {
 
 // prints a table: one row per team, one column per final position,
-// and the chance of relegation at the end
+// the chance of relegation and the average position.
+// Teams are sorted by average position, best first
 void printResults(const PositionStats &stats, std::span<const Team> teams,
                   std::ostream &out, std::size_t relegatedTeams = 3);
 
