@@ -32,7 +32,16 @@ int main(int argc, char *argv[]) {
     return 1;
   }
 
+  for (const auto &team : *teams) {
+    if (team.form < 0) {
+      std::cerr << std::format("Error: team {} has form {}, must be >= 0\n",
+                               team.name, team.form);
+      return 1;
+    }
+  }
+
   const auto schedule = football::makeSchedule(teams->size());
+
   const football::ScoreModel model;
 
   // 0 means all cores, hardware_concurrency() itself returns 0 if unknown
