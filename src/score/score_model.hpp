@@ -13,7 +13,7 @@ namespace football {
 class ScoreModel {
 public:
   [[nodiscard]] GameResult play(const Game &game, std::span<const Team> teams,
-                                RandomGenerator &random, bool isSecondHalf) const;
+                                RandomGenerator &random) const;
 };
 
 } // namespace football

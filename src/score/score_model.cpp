@@ -7,8 +7,7 @@ namespace football {
 
 GameResult ScoreModel::play(const Game &game,
                             [[maybe_unused]] std::span<const Team> teams,
-                            [[maybe_unused]] RandomGenerator &random,
-                            [[maybe_unused]] bool isSecondHalf) const {
+                            [[maybe_unused]] RandomGenerator &random) const {
 
   constexpr auto BASE_GOALS{1.35};
   constexpr auto ELO_DIVISOR{800.0};
@@ -24,6 +23,11 @@ GameResult ScoreModel::play(const Game &game,
   const auto &home{*homeIt};
   const auto &away{*awayIt};
 
+  // Strengths
+  auto homeStrength{home.elo + home.homeBonus};
+  auto awayStrength{away.elo};
+
+  // Randomness based on form
   if (home.form < 0) {
     throw std::runtime_error(std::format("Team {} form must be > 0 ({})", home.name, home.form));
   }
@@ -31,11 +35,6 @@ GameResult ScoreModel::play(const Game &game,
     throw std::runtime_error(std::format("Team {} form must be > 0 ({})", away.name, away.form));
   }
 
-  // Strengths
-  auto homeStrength{home.elo + home.homeBonus};
-  auto awayStrength{away.elo};
-
-  // Randomness based on form
   if (home.form) {
     std::uniform_real_distribution<double> dist(-home.form, home.form);
     homeStrength += dist(random);
@@ -46,7 +45,7 @@ GameResult ScoreModel::play(const Game &game,
   }
 
   // Second half strength
-  if (isSecondHalf) {
+  if (game.round > static_cast<int>(teams.size() - 1)) {
     homeStrength += home.secondHalfStrength;
     awayStrength += away.secondHalfStrength;
   }
