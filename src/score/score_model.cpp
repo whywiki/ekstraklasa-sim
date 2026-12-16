@@ -1,7 +1,7 @@
 #include "score/score_model.hpp"
 
-#include <stdexcept>
 #include <format>
+#include <stdexcept>
 
 namespace football {
 
@@ -29,10 +29,12 @@ GameResult ScoreModel::play(const Game &game,
 
   // Randomness based on form
   if (home.form < 0) {
-    throw std::runtime_error(std::format("Team {} form must be > 0 ({})", home.name, home.form));
+    throw std::runtime_error(
+        std::format("Team {} form must be >= 0 ({})", home.name, home.form));
   }
   if (away.form < 0) {
-    throw std::runtime_error(std::format("Team {} form must be > 0 ({})", away.name, away.form));
+    throw std::runtime_error(
+        std::format("Team {} form must be >= 0 ({})", away.name, away.form));
   }
 
   if (home.form) {
@@ -52,10 +54,8 @@ GameResult ScoreModel::play(const Game &game,
 
   // Simulate goals
   const auto difference{homeStrength - awayStrength};
-  const auto homeLambda{BASE_GOALS *
-                        std::pow(10.0, difference / ELO_DIVISOR)};
-  const auto awayLambda{BASE_GOALS *
-                        std::pow(10.0, -difference / ELO_DIVISOR)};
+  const auto homeLambda{BASE_GOALS * std::pow(10.0, difference / ELO_DIVISOR)};
+  const auto awayLambda{BASE_GOALS * std::pow(10.0, -difference / ELO_DIVISOR)};
   std::poisson_distribution<int> homeDistribution(homeLambda);
   std::poisson_distribution<int> awayDistribution(awayLambda);
 
