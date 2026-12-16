@@ -7,8 +7,8 @@ std::vector<TableRow> playSeason(std::span<const Team> teams,
                                  const ScoreModel &model,
                                  RandomGenerator &random) {
   LeagueTable table(teams.size());
-  for (const auto &game : schedule) {
-    table.add(model.play(game, teams, random));
+  for (auto i = 0; i < schedule.size(); i++) {
+    table.add(model.play(schedule[i], teams, random, i >= (schedule.size() / 2)));
   }
   return table.sorted();
 }

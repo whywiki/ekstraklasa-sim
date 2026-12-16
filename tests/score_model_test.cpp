@@ -32,7 +32,7 @@ TEST(ScoreModel, PlayReturnsTheGameTeams) {
   football::RandomGenerator random(12345);
 
   const football::GameResult result =
-      football::ScoreModel{}.play(game, teams, random);
+      football::ScoreModel{}.play(game, teams, random, false);
 
   EXPECT_EQ(result.home, game.home);
   EXPECT_EQ(result.away, game.away);
@@ -46,7 +46,7 @@ TEST(ScoreModel, PlayThrowsForUnknownHomeTeam) {
   football::RandomGenerator random(12345);
 
   EXPECT_THROW(
-      static_cast<void>(football::ScoreModel{}.play(game, teams, random)),
+      static_cast<void>(football::ScoreModel{}.play(game, teams, random, false)),
       std::runtime_error);
 }
 
@@ -56,7 +56,7 @@ TEST(ScoreModel, PlayThrowsForUnknownAwayTeam) {
   football::RandomGenerator random(12345);
 
   EXPECT_THROW(
-      static_cast<void>(football::ScoreModel{}.play(game, teams, random)),
+      static_cast<void>(football::ScoreModel{}.play(game, teams, random, false)),
       std::runtime_error);
 }
 
@@ -70,9 +70,9 @@ TEST(ScoreModel, PlayIsReproducibleWithTheSameSeed) {
   football::RandomGenerator secondRandom(42);
 
   const football::GameResult first =
-      football::ScoreModel{}.play(game, teams, firstRandom);
+      football::ScoreModel{}.play(game, teams, firstRandom, false);
   const football::GameResult second =
-      football::ScoreModel{}.play(game, teams, secondRandom);
+      football::ScoreModel{}.play(game, teams, secondRandom, false);
 
   EXPECT_EQ(first.homeGoals, second.homeGoals);
   EXPECT_EQ(first.awayGoals, second.awayGoals);
@@ -91,7 +91,7 @@ TEST(ScoreModel, ReportsWinsAcrossRepeatedGames) {
   int awayWins = 0;
   int draws = 0;
   for (int i = 0; i < 100; ++i) {
-    const football::GameResult result = model.play(game, teams, random);
+    const football::GameResult result = model.play(game, teams, random, false);
     if (result.homeGoals > result.awayGoals) {
       ++homeWins;
     } else if (result.awayGoals > result.homeGoals) {
