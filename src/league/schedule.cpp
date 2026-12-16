@@ -22,6 +22,7 @@ Schedule makeSchedule(std::size_t teamCount) {
 
   for (int round = 1; round <= roundsPerHalf; ++round) { // loop through 1..17 queue
     // match n1 -> static team (TeamId=0) against the 1st rotating team (1st in rotating vector)
+
     if (round % 2 == 0) {
       schedule.push_back(Game{rotating[0], 0, round});
     } 
