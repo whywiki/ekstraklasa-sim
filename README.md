@@ -30,7 +30,7 @@ Each row is a team, each column is a final position, and each cell the chance in
 4. Add up the points and sort the final table.
 5. Repeat 100,000 times and count where each team finished.
 
-Each game is played as two halves. The goals in each half are drawn from a Poisson distribution whose average depends on the rating gap between the teams.
+The goals for each team are drawn from a Poisson distribution whose average depends on the rating gap between the teams.
 
 More detail in [docs/how-it-works.md](docs/how-it-works.md).
 
