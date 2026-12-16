@@ -16,7 +16,7 @@ GameResult ScoreModel::play(const Game &game,
   const auto awayIt{std::ranges::find(teams, game.away, &Team::id)};
 
   if (homeIt == teams.end() || awayIt == teams.end()) {
-      throw std::runtime_error("Game references an unknown team");
+    throw std::runtime_error("Game references an unknown team");
   }
 
   const auto &home{*homeIt};
@@ -35,26 +35,26 @@ GameResult ScoreModel::play(const Game &game,
   int awayGoals{};
 
   for (const auto &[homeS, awayS] :
-        {std::pair{homeStrength, awayStrength},
+       {std::pair{homeStrength, awayStrength},
         std::pair{homeSecondHalf, awaySecondHalf}}) {
 
-      const auto difference{homeS - awayS};
-      const auto homeLambda{BASE_GOALS_PER_HALF * std::pow(10.0, difference / ELO_DIVISOR)};
-      const auto awayLambda{BASE_GOALS_PER_HALF * std::pow(10.0, -difference / ELO_DIVISOR)};
+    const auto difference{homeS - awayS};
+    const auto homeLambda{BASE_GOALS_PER_HALF *
+                          std::pow(10.0, difference / ELO_DIVISOR)};
+    const auto awayLambda{BASE_GOALS_PER_HALF *
+                          std::pow(10.0, -difference / ELO_DIVISOR)};
 
-      std::poisson_distribution<int> homeDistribution(homeLambda);
-      std::poisson_distribution<int> awayDistribution(awayLambda);
+    std::poisson_distribution<int> homeDistribution(homeLambda);
+    std::poisson_distribution<int> awayDistribution(awayLambda);
 
-      homeGoals += homeDistribution(random);
-      awayGoals += awayDistribution(random);
+    homeGoals += homeDistribution(random);
+    awayGoals += awayDistribution(random);
   }
 
-  return {
-      .home = game.home,
-      .away = game.away,
-      .homeGoals = homeGoals,
-      .awayGoals = awayGoals
-  };
+  return {.home = game.home,
+          .away = game.away,
+          .homeGoals = homeGoals,
+          .awayGoals = awayGoals};
 }
 
 } // namespace football

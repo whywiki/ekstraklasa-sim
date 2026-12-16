@@ -8,10 +8,8 @@
 
 namespace {
 
-football::Team makeTeam(football::TeamId id,
-                        double elo = 1500.0,
-                        double homeBonus = 0.0,
-                        double form = 0.0,
+football::Team makeTeam(football::TeamId id, double elo = 1500.0,
+                        double homeBonus = 0.0, double form = 0.0,
                         double secondHalfStrength = 0.0) {
   return football::Team{
       .id = id,
@@ -47,8 +45,9 @@ TEST(ScoreModel, PlayThrowsForUnknownHomeTeam) {
   const football::Game game{.home = 99, .away = 1, .round = 1};
   football::RandomGenerator random(12345);
 
-  EXPECT_THROW(static_cast<void>(football::ScoreModel{}.play(game, teams, random)),
-               std::runtime_error);
+  EXPECT_THROW(
+      static_cast<void>(football::ScoreModel{}.play(game, teams, random)),
+      std::runtime_error);
 }
 
 TEST(ScoreModel, PlayThrowsForUnknownAwayTeam) {
@@ -56,8 +55,9 @@ TEST(ScoreModel, PlayThrowsForUnknownAwayTeam) {
   const football::Game game{.home = 1, .away = 99, .round = 1};
   football::RandomGenerator random(12345);
 
-  EXPECT_THROW(static_cast<void>(football::ScoreModel{}.play(game, teams, random)),
-               std::runtime_error);
+  EXPECT_THROW(
+      static_cast<void>(football::ScoreModel{}.play(game, teams, random)),
+      std::runtime_error);
 }
 
 TEST(ScoreModel, PlayIsReproducibleWithTheSameSeed) {
@@ -102,5 +102,6 @@ TEST(ScoreModel, ReportsWinsAcrossRepeatedGames) {
   }
 
   std::cout << "Results across 100 games: home (2300 elo) wins=" << homeWins
-            << ", away (700 elo) wins=" << awayWins << ", draws=" << draws << '\n';
+            << ", away (700 elo) wins=" << awayWins << ", draws=" << draws
+            << '\n';
 }
