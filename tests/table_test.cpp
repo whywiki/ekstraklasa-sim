@@ -106,3 +106,19 @@ TEST(EdgeCases, TooFewTeamsAndBrokenCsv) {
   auto result = football::loadTeams("bad_teams.csv");
   EXPECT_FALSE(result.has_value());
 }
+
+// checks round number
+TEST(Schedule, Has34RoundsWith9GamesEach) {
+  auto games = football::makeSchedule(18);
+  std::vector<int> gamesInRound(35, 0); // indexes 1..34
+
+  for (const auto &g : games) {
+    ASSERT_GE(g.round, 1);
+    ASSERT_LE(g.round, 34);
+    gamesInRound[g.round]++;
+  }
+
+  for (int r = 1; r <= 34; ++r) {
+    EXPECT_EQ(gamesInRound[r], 9);
+  }
+}
