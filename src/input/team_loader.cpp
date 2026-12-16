@@ -7,8 +7,6 @@ namespace football {
 
   std::expected<std::vector<Team>, std::string>
   loadTeams(const std::filesystem::path &path) {
-    // TODO(sylwia): read the CSV file
-
     // open file
     std::ifstream file(path);
     if (!file.is_open()) {

@@ -10,8 +10,6 @@ LeagueTable::LeagueTable(std::size_t teamCount) : rows_(teamCount) {
 }
 
 void LeagueTable::add(const GameResult &result) {
-  // TODO(sylwia): update points, goals, wins, draws, losses
-
   // get both teams rows after the game
   TableRow &home = rows_[result.home];
   TableRow &away = rows_[result.away];
@@ -51,8 +49,6 @@ void LeagueTable::add(const GameResult &result) {
 }
 
 std::vector<TableRow> LeagueTable::sorted() const {
-  // TODO(sylwia): sort by points and after that by the other rules
-
   // cant sort rows_ directly because of the 'const' method on the bottom of the class
   // and rows_ index must always be equal TeamId - otherwise add() would mess up the points for the teams
 
@@ -84,8 +80,6 @@ std::vector<TableRow> LeagueTable::sorted() const {
 }
 
 void LeagueTable::reset() {
-  // TODO(sylwia): set all rows back to zero
-
   // reset every attribute loop
   for (TeamId id = 0; id < rows_.size(); ++id) {
     // overwrite the old row with a new empty object

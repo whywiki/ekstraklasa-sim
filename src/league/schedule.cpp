@@ -3,8 +3,6 @@
 namespace football {
 
 Schedule makeSchedule(std::size_t teamCount) {
-  // TODO(sylwia): build all rounds
-
   // empty score vector
   Schedule schedule;
 
