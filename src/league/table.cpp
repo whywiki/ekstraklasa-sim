@@ -10,8 +10,6 @@ LeagueTable::LeagueTable(std::size_t teamCount) : rows_(teamCount) {
 }
 
 void LeagueTable::add(const GameResult &result) {
-  // TODO(sylwia): update points, goals, wins, draws, losses
-
   // get both teams rows after the game
   TableRow &home = rows_[result.home];
   TableRow &away = rows_[result.away];
@@ -34,14 +32,12 @@ void LeagueTable::add(const GameResult &result) {
     home.wins++;
     home.points += 3;
     away.losses++;
-  }
-  else if (result.homeGoals < result.awayGoals) {
+  } else if (result.homeGoals < result.awayGoals) {
     // if away wins - same logic as above but swap team
     away.wins++;
     away.points += 3;
     home.losses++;
-  }
-  else {
+  } else {
     // draw - both +1 draw and +1 point
     home.draws++;
     away.draws++;
@@ -51,41 +47,41 @@ void LeagueTable::add(const GameResult &result) {
 }
 
 std::vector<TableRow> LeagueTable::sorted() const {
-  // TODO(sylwia): sort by points and after that by the other rules
-
-  // cant sort rows_ directly because of the 'const' method on the bottom of the class
-  // and rows_ index must always be equal TeamId - otherwise add() would mess up the points for the teams
+  // cant sort rows_ directly because of the 'const' method on the bottom of the
+  // class and rows_ index must always be equal TeamId - otherwise add() would
+  // mess up the points for the teams
 
   // copy of the rows_ vector
   std::vector<TableRow> result = rows_;
 
   // sort the copy with ranges lambda
-  std::ranges::sort(result, [](const TableRow &a, const TableRow &b){
+  std::ranges::sort(result, [](const TableRow &a, const TableRow &b) {
     // lambda returning true if team a has to be higher in the table than team b
 
     // 1st option - if there is a difference in points
     if (a.points != b.points) {
       return a.points > b.points;
     }
-    // 2nd optin - if same amount of points - check the balance in goals (scored and lost)
+    // 2nd optin - if same amount of points - check the balance in goals (scored
+    // and lost)
     if (a.goalDifference() != b.goalDifference()) {
       return a.goalDifference() > b.goalDifference();
     }
 
-    // 3rd option - if same difference in goals lost and scored - check the scored goals 
+    // 3rd option - if same difference in goals lost and scored - check the
+    // scored goals
     if (a.goalsScored != b.goalsScored) {
       return a.goalsScored > b.goalsScored;
     }
 
-    // 4th option - if all above are equal - return a.team < b.team; so the order is always predictable
-    return a.team < b.team; 
+    // 4th option - if all above are equal - return a.team < b.team; so the
+    // order is always predictable
+    return a.team < b.team;
   });
   return result;
 }
 
 void LeagueTable::reset() {
-  // TODO(sylwia): set all rows back to zero
-
   // reset every attribute loop
   for (TeamId id = 0; id < rows_.size(); ++id) {
     // overwrite the old row with a new empty object
