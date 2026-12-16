@@ -1,6 +1,7 @@
 #include "score/score_model.hpp"
 
 #include <stdexcept>
+#include <format>
 
 namespace football {
 
@@ -8,7 +9,7 @@ GameResult ScoreModel::play(const Game &game,
                             [[maybe_unused]] std::span<const Team> teams,
                             [[maybe_unused]] RandomGenerator &random) const {
 
-  constexpr auto BASE_GOALS_PER_HALF{0.675};
+  constexpr auto BASE_GOALS{1.35};
   constexpr auto ELO_DIVISOR{800.0};
 
   // Find teams
@@ -22,34 +23,44 @@ GameResult ScoreModel::play(const Game &game,
   const auto &home{*homeIt};
   const auto &away{*awayIt};
 
-  // First-half strengths
-  const auto homeStrength{home.elo + home.form + home.homeBonus};
-  const auto awayStrength{away.elo + away.form};
+  // Strengths
+  auto homeStrength{home.elo + home.homeBonus};
+  auto awayStrength{away.elo};
 
-  // Second-half strengths
-  const auto homeSecondHalf{homeStrength + home.secondHalfStrength};
-  const auto awaySecondHalf{awayStrength + away.secondHalfStrength};
+  // Randomness based on form
+  if (home.form < 0) {
+    throw std::runtime_error(std::format("Team {} form must be > 0 ({})", home.name, home.form));
+  }
+  if (away.form < 0) {
+    throw std::runtime_error(std::format("Team {} form must be > 0 ({})", away.name, away.form));
+  }
+
+  if (home.form) {
+    std::uniform_real_distribution<double> dist(-home.form, home.form);
+    homeStrength += dist(random);
+  }
+  if (away.form) {
+    std::uniform_real_distribution<double> dist(-away.form, away.form);
+    awayStrength += dist(random);
+  }
+
+  // Second half strength
+  if (game.round > static_cast<int>(teams.size() - 1)) {
+    homeStrength += home.secondHalfStrength;
+    awayStrength += away.secondHalfStrength;
+  }
 
   // Simulate goals
-  int homeGoals{};
-  int awayGoals{};
+  const auto difference{homeStrength - awayStrength};
+  const auto homeLambda{BASE_GOALS *
+                        std::pow(10.0, difference / ELO_DIVISOR)};
+  const auto awayLambda{BASE_GOALS *
+                        std::pow(10.0, -difference / ELO_DIVISOR)};
+  std::poisson_distribution<int> homeDistribution(homeLambda);
+  std::poisson_distribution<int> awayDistribution(awayLambda);
 
-  for (const auto &[homeS, awayS] :
-       {std::pair{homeStrength, awayStrength},
-        std::pair{homeSecondHalf, awaySecondHalf}}) {
-
-    const auto difference{homeS - awayS};
-    const auto homeLambda{BASE_GOALS_PER_HALF *
-                          std::pow(10.0, difference / ELO_DIVISOR)};
-    const auto awayLambda{BASE_GOALS_PER_HALF *
-                          std::pow(10.0, -difference / ELO_DIVISOR)};
-
-    std::poisson_distribution<int> homeDistribution(homeLambda);
-    std::poisson_distribution<int> awayDistribution(awayLambda);
-
-    homeGoals += homeDistribution(random);
-    awayGoals += awayDistribution(random);
-  }
+  const auto homeGoals{homeDistribution(random)};
+  const auto awayGoals{awayDistribution(random)};
 
   return {.home = game.home,
           .away = game.away,

@@ -1,5 +1,7 @@
 #include "simulation/season.hpp"
 
+#include <exception>
+
 namespace football {
 
 std::vector<TableRow> playSeason(std::span<const Team> teams,
@@ -7,8 +9,8 @@ std::vector<TableRow> playSeason(std::span<const Team> teams,
                                  const ScoreModel &model,
                                  RandomGenerator &random) {
   LeagueTable table(teams.size());
-  for (const auto &game : schedule) {
-    table.add(model.play(game, teams, random));
+  for (std::size_t i = 0; i < schedule.size(); i++) {
+    table.add(model.play(schedule[i], teams, random));
   }
   return table.sorted();
 }

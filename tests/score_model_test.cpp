@@ -60,10 +60,36 @@ TEST(ScoreModel, PlayThrowsForUnknownAwayTeam) {
       std::runtime_error);
 }
 
+TEST(ScoreModel, PlayThrowsForNegativeHomeForm) {
+  const std::array teams = {
+      makeTeam(1, 1500.0, 0.0, -1.0),
+      makeTeam(2),
+  };
+  const football::Game game{.home = 1, .away = 2, .round = 1};
+  football::RandomGenerator random(12345);
+
+  EXPECT_THROW(
+      static_cast<void>(football::ScoreModel{}.play(game, teams, random)),
+      std::runtime_error);
+}
+
+TEST(ScoreModel, PlayThrowsForNegativeAwayForm) {
+  const std::array teams = {
+      makeTeam(1),
+      makeTeam(2, 1500.0, 0.0, -1.0),
+  };
+  const football::Game game{.home = 1, .away = 2, .round = 1};
+  football::RandomGenerator random(12345);
+
+  EXPECT_THROW(
+      static_cast<void>(football::ScoreModel{}.play(game, teams, random)),
+      std::runtime_error);
+}
+
 TEST(ScoreModel, PlayIsReproducibleWithTheSameSeed) {
   const std::array teams = {
       makeTeam(1, 1700.0, 50.0, 10.0, 25.0),
-      makeTeam(2, 1400.0, 0.0, -10.0, -25.0),
+      makeTeam(2, 1400.0, 0.0, 0.0, -25.0),
   };
   const football::Game game{.home = 1, .away = 2, .round = 1};
   football::RandomGenerator firstRandom(42);
