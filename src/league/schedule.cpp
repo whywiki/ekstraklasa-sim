@@ -7,26 +7,28 @@ Schedule makeSchedule(std::size_t teamCount) {
   // empty score vector
   Schedule schedule;
 
-  // if teamCount is less than 2 or the nb of teams is an odd number - impossible to play matches - return
-  if (teamCount < 2 || teamCount % 2 != 0) { 
+  // if teamCount is less than 2 or the nb of teams is an odd number -
+  // impossible to play matches - return
+  if (teamCount < 2 || teamCount % 2 != 0) {
     return {};
   }
 
   int roundsPerHalf = static_cast<int>(teamCount - 1); // nb of rounds in 1 half
 
   // make vector with the rotating teams and populate it
-  std::vector<TeamId> rotating; 
+  std::vector<TeamId> rotating;
   for (TeamId id = 1; id < teamCount; ++id) {
     rotating.push_back(id);
   }
 
-  for (int round = 1; round <= roundsPerHalf; ++round) { // loop through 1..17 queue
-    // match n1 -> static team (TeamId=0) against the 1st rotating team (1st in rotating vector)
+  for (int round = 1; round <= roundsPerHalf;
+       ++round) { // loop through 1..17 queue
+    // match n1 -> static team (TeamId=0) against the 1st rotating team (1st in
+    // rotating vector)
 
     if (round % 2 == 0) {
       schedule.push_back(Game{rotating[0], 0, round});
-    } 
-    else {
+    } else {
       schedule.push_back(Game{0, rotating[0], round});
     }
 
@@ -44,7 +46,7 @@ Schedule makeSchedule(std::size_t teamCount) {
 
   for (std::size_t i = 0; i < firstHalfCount; ++i) {
     // take each match from the 1st half and make its rematch
-    auto g = schedule[i]; 
+    auto g = schedule[i];
     schedule.push_back(Game{g.away, g.home, g.round + roundsPerHalf});
   }
 
