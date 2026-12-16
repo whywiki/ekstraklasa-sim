@@ -1,6 +1,7 @@
 #include "score/score_model.hpp"
 
 #include <stdexcept>
+#include <format>
 
 namespace football {
 
@@ -22,6 +23,13 @@ GameResult ScoreModel::play(const Game &game,
 
   const auto &home{*homeIt};
   const auto &away{*awayIt};
+
+  if (home.form < 0) {
+    throw std::runtime_error(std::format("Team {} form must be > 0 ({})", home.name, home.form));
+  }
+  if (away.form < 0) {
+    throw std::runtime_error(std::format("Team {} form must be > 0 ({})", away.name, away.form));
+  }
 
   // Strengths
   auto homeStrength{home.elo + home.homeBonus};

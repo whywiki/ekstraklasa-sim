@@ -37,8 +37,8 @@ Two examples per full game:
 
 | Game                                    | Home goals | Away goals |
 | --------------------------------------- | ---------: | ---------: |
-| Two equal teams, home bonus 60          |        1.9 |        1.0 |
-| Lech (1672) at home vs Wieczysta (1435) |        3.2 |        0.6 |
+| Two equal teams, home bonus 60          |        1.6 |        1.1 |
+| Lech (1672) at home vs Wieczysta (1435) |        1.9 |        1.0 |
 
 Over many games this gives about 2.8 goals per game with the home team winning about 48% of games 23% draws and 29% away wins.
 
