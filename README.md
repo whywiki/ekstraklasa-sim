@@ -34,6 +34,20 @@ Each game is played as two halves. The goals in each half are drawn from a Poiss
 
 More detail in [docs/how-it-works.md](docs/how-it-works.md).
 
+## Does it work?
+
+We ran the simulator on last season using only the ratings from 17 July 2025 (day before it started) and compared the prediction with the real [final table](https://en.wikipedia.org/wiki/2025%E2%80%9326_Ekstraklasa).
+
+<div align="center">
+<img src="docs/test-2025.png" alt="Predicted vs actual final position, Ekstraklasa 2025/26" width="80%">
+</div>
+
+<br>
+
+Three of the top four and two of the three relegated teams were predicted correctly and teams finished on average three places from where the model expected. However model is too confident: Górnik in 2nd and Wisła Płock in 8th surprised our model.
+
+To run the same test: `./build/simulator data/teams-2025-26.csv`
+
 ## Usage
 
 ### Build
