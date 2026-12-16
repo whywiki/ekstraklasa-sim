@@ -63,7 +63,7 @@ TEST(ScoreModel, PlayThrowsForUnknownAwayTeam) {
 TEST(ScoreModel, PlayIsReproducibleWithTheSameSeed) {
   const std::array teams = {
       makeTeam(1, 1700.0, 50.0, 10.0, 25.0),
-      makeTeam(2, 1400.0, 0.0, -10.0, -25.0),
+      makeTeam(2, 1400.0, 0.0, 0.0, -25.0),
   };
   const football::Game game{.home = 1, .away = 2, .round = 1};
   football::RandomGenerator firstRandom(42);
