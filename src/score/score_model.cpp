@@ -1,5 +1,7 @@
 #include "score/score_model.hpp"
 
+#include <algorithm>
+#include <cmath>
 #include <format>
 #include <stdexcept>
 
